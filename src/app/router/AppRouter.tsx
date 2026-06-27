@@ -1,0 +1,98 @@
+import {
+BrowserRouter,
+Routes,
+Route,
+Navigate,
+} from "react-router-dom";
+
+import HomePage from "@/app/features/public/pages/HomePage";
+import LoginPage from "@/app/features/auth/pages/LoginPage";
+import RegisterPage from "@/app/features/auth/pages/RegisterPage";
+
+import ProtectedRoute from "./ProtectedRoute";
+import AdminDashboardPage from "@/app/features/dashboard/admin/pages/DashboardPage";
+import CandidateDashboardPage from "@/app/features/dashboard/candidate/pages/DashboardPage";
+import ProfilePage from "@/app/features/profile/pages/ProfilePage";
+import ResumePage from "@/app/features/resume/pages/ResumePage";
+import ResumeAnalysisPage from "@/app/features/resume-analysis/pages/ResumeAnalysisPage";
+import AppLayout from "../layouts/AppLayout";
+
+export default function AppRouter() {
+    return ( 
+        
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={ <HomePage />}/>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+
+                <Route path="/admin/dashboard" 
+                    element={
+                         <AppLayout>
+                            <AdminDashboardPage />
+                        </AppLayout>
+                    }   
+                />
+
+                <Route
+                    path="/portal/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <CandidateDashboardPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/portal/profile"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <ProfilePage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/portal/resumes"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <ResumePage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/portal/resumes/:resumeId/analysis"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <ResumeAnalysisPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={
+                        <Navigate
+                            to="/"
+                            replace
+                        />
+                    }
+                />
+
+                
+
+
+
+            </Routes>
+        </BrowserRouter>
+    );
+
+}

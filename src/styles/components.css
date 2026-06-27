@@ -1,0 +1,35 @@
+/* Cards */
+
+.card {
+    @apply rounded-2xl border bg-white p-6 shadow-sm;
+}
+
+.card-hover {
+    @apply transition hover:shadow-md;
+}
+
+/* Buttons */
+
+.btn-primary {
+    @apply rounded-xl bg-blue-600 px-5 py-3 text-white hover:bg-blue-700;
+}
+
+.btn-secondary {
+    @apply rounded-xl border px-5 py-3 hover:bg-slate-50;
+}
+
+/* Inputs */
+
+.input {
+    @apply w-full rounded-xl border border-slate-300 p-3 focus:border-blue-500 focus:outline-none;
+}
+
+/* Page */
+
+.page-title {
+    @apply text-3xl font-bold;
+}
+
+.page-subtitle {
+    @apply mt-2 text-gray-500;
+}
