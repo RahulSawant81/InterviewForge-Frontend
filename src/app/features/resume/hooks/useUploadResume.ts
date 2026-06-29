@@ -32,6 +32,10 @@ export function useUploadResume() {
             queryClient.invalidateQueries({
                 queryKey: ["resumes"],
             });
+
+            queryClient.invalidateQueries({
+                queryKey: ["dashboard-stats"],
+            });
         },
 
         onError: (error) => {

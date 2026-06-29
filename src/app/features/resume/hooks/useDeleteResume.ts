@@ -26,6 +26,10 @@ export function useDeleteResume() {
             queryClient.invalidateQueries({
                 queryKey: ["resumes"],
             });
+
+            queryClient.invalidateQueries({
+                queryKey: ["dashboard-stats"],
+            });
         },
     });
 }

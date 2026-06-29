@@ -2,14 +2,26 @@
  * src/app/features/profile/components/ProfileCard.tsx
  */
 
+import { Link } from "react-router-dom";
+
 import type { Profile } from "../types/profile";
 
+import { useAuthStore } from "@/app/store/authStore";
+
+
+
+    
 
 interface Props {
     profile: Profile;
 }
 
 export default function ProfileCard({profile}: Props) {
+
+    const user = useAuthStore(
+        (state) => state.user
+    );
+
     return (
         <div className="rounded-xl border bg-white p-6 shadow-sm">
 
@@ -21,8 +33,11 @@ export default function ProfileCard({profile}: Props) {
 
                 <div>
                     <h1 className="text-3xl font-bold">
-                        Rahul Sawant
+                         {user?.name}
                     </h1>
+                    <p className="text-xs capitalize text-slate-500">
+                        {user?.role?.name}
+                    </p>
 
                     <p className="text-lg text-gray-600">
                         {profile.headline}
@@ -31,10 +46,12 @@ export default function ProfileCard({profile}: Props) {
                     <p className="text-gray-500">
                         {profile.current_company}
                     </p>
-
-                    <button className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-white">
+                    <Link
+                        to="/portal/profile/edit"
+                        className="mt-3 inline-flex rounded-lg bg-blue-600 px-4 py-2 text-white"
+                    >
                         View & Update Profile
-                    </button>
+                    </Link>
                 </div>
 
             </div>

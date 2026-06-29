@@ -25,3 +25,15 @@ export interface Profile {
 
     bio: string;
 }
+
+export interface UpdateProfileRequest {
+    headline: string;
+    experience_years: string;
+    current_company: string;
+    current_ctc: string;
+    expected_ctc: string;
+    linkedin_url: string;
+    github_url: string;
+    portfolio_url: string;
+    bio: string;
+}
