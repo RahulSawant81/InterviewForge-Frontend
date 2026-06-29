@@ -1,7 +1,7 @@
 // src/app/features/profile/services/profileService.ts
 import { api } from "@/app/api/client";
 
-import type { Profile } from "../types/profile";
+import type { Profile, UpdateProfileRequest } from "../types/profile";
 
 export const profileService = {
 
@@ -10,6 +10,19 @@ export const profileService = {
         const response =
             await api.get(
                 "/profile"
+            );
+
+        return response.data.data;
+    },
+
+    async updateProfile(
+        payload: UpdateProfileRequest
+    ): Promise<Profile> {
+
+        const response =
+            await api.post(
+                "/profile",
+                payload
             );
 
         return response.data.data;

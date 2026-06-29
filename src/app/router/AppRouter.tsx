@@ -13,8 +13,11 @@ import ProtectedRoute from "./ProtectedRoute";
 import AdminDashboardPage from "@/app/features/dashboard/admin/pages/DashboardPage";
 import CandidateDashboardPage from "@/app/features/dashboard/candidate/pages/DashboardPage";
 import ProfilePage from "@/app/features/profile/pages/ProfilePage";
+import ProfileEditPage from "@/app/features/profile/pages/ProfileEditPage";
 import ResumePage from "@/app/features/resume/pages/ResumePage";
 import ResumeAnalysisPage from "@/app/features/resume-analysis/pages/ResumeAnalysisPage";
+import InterviewListPage  from "@/app/features/interview/pages/InterviewListPage";
+import InterviewCreatePage  from "@/app/features/interview/pages/InterviewCreatePage";
 import AppLayout from "../layouts/AppLayout";
 
 export default function AppRouter() {
@@ -54,6 +57,16 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 />
+                <Route
+                    path="/portal/profile/edit"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <ProfileEditPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
 
                 <Route
                     path="/portal/resumes"
@@ -72,6 +85,26 @@ export default function AppRouter() {
                         <ProtectedRoute>
                             <AppLayout>
                                 <ResumeAnalysisPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/portal/interviews"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <InterviewListPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/portal/interviews/create"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <InterviewCreatePage />
                             </AppLayout>
                         </ProtectedRoute>
                     }

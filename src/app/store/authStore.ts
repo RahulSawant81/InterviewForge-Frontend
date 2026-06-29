@@ -14,6 +14,10 @@ interface AuthState {
         user: AuthUser
     ) => void;
 
+    updateUserProfile: (
+        profile: Partial<NonNullable<AuthUser["profile"]>>
+    ) => void;
+
     logout: () => void;
 
 }
@@ -51,6 +55,35 @@ export const useAuthStore =
                 user,
             });
         },
+
+    updateUserProfile: (profile) => {
+        set((state) => {
+            if (!state.user) {
+                return state;
+            }
+
+            const updatedUser = {
+                ...state.user,
+                profile: {
+                    id: state.user.profile?.id ?? 0,
+                    headline: state.user.profile?.headline ?? null,
+                    experience_years: state.user.profile?.experience_years ?? null,
+                    current_company: state.user.profile?.current_company ?? null,
+                    bio: state.user.profile?.bio ?? null,
+                    ...profile,
+                },
+            };
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(updatedUser)
+            );
+
+            return {
+                user: updatedUser,
+            };
+        });
+    },
 
     logout: () => {
         localStorage.removeItem(

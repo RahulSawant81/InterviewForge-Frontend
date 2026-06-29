@@ -7,6 +7,7 @@ import { authService } from "../services/authService";
 import { useAuthStore } from "@/app/store/authStore";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "@/app/shared/utils/errorHandler";
+import { isProfileIncomplete } from "@/app/features/profile/utils/isProfileIncomplete";
 
 export function useLogin() {
 
@@ -36,6 +37,13 @@ export function useLogin() {
             ) {
                 window.location.href =
                     "/admin/dashboard";
+            } else if (
+                isProfileIncomplete(
+                    data.user.profile
+                )
+            ) {
+                window.location.href =
+                    "/portal/profile";
             } else {
                 window.location.href =
                     "/portal/dashboard";

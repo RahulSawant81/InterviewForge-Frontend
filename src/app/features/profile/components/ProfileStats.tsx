@@ -2,13 +2,20 @@
  * src/app/features/profile/components/ProfileStats.tsx
  */
 
+import { useDashboardStats } from "@/app/features/dashboard/candidate/hooks/useDashboardStats";
+
 export default function ProfileStats() {
+    const {
+        data: stats,
+        isLoading,
+    } = useDashboardStats();
+
     return (
         <div className="grid gap-6 md:grid-cols-3">
 
             <div className="rounded-xl border bg-white p-6 text-center shadow-sm">
                 <h2 className="text-4xl font-bold">
-                    2
+                    {isLoading ? "--" : stats?.resume_count ?? 0}
                 </h2>
 
                 <p className="text-gray-500">
@@ -18,7 +25,7 @@ export default function ProfileStats() {
 
             <div className="rounded-xl border bg-white p-6 text-center shadow-sm">
                 <h2 className="text-4xl font-bold">
-                    12
+                    {isLoading ? "--" : stats?.interview_count ?? 0}
                 </h2>
 
                 <p className="text-gray-500">
@@ -28,7 +35,7 @@ export default function ProfileStats() {
 
             <div className="rounded-xl border bg-white p-6 text-center shadow-sm">
                 <h2 className="text-4xl font-bold">
-                    8
+                    {isLoading ? "--" : stats?.report_count ?? 0}
                 </h2>
 
                 <p className="text-gray-500">
