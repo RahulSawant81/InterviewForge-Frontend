@@ -3,7 +3,6 @@
  */
 
 import { api } from "@/app/api/client";
-
 import { Interview, CreateInterviewRequest, } from "../types/interview";
 
 export const interviewService = {
@@ -33,6 +32,7 @@ export const interviewService = {
 
         return response.data.data as Interview;
     },
+
     async generateQuestions(interviewId: number) {
         const response = await api.post(
             `/interviews/${interviewId}/generate-questions`
@@ -41,4 +41,21 @@ export const interviewService = {
         return response.data.data;
     },
 
+      async startInterview(interviewId: number): Promise<Interview> {
+
+        const response = await api.post(
+            `/interviews/${interviewId}/start`
+        );
+
+        return response.data.data as Interview;
+    },
+
+    async getQuestions(interviewId: number): Promise<any[]> {
+
+        const response = await api.get(
+            `/interviews/${interviewId}/questions`
+        );
+
+        return response.data.data;
+    },
 };

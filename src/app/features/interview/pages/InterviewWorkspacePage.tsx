@@ -2,13 +2,14 @@
  * src/app/features/interview/pages/InterviewWorkspacePage.tsx
  */
 
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 
 import LoadingSpinner from "@/app/shared/components/LoadingSpinner";
 
 import { useInterview } from "../hooks/useInterview";
 import { useGenerateQuestions } from "../hooks/useGenerateQuestions";
+import { useStartInterview } from "../hooks/useStartInterview";
 
 import InterviewHeader from "../components/workspace/InterviewHeader";
 import InterviewSummaryCard from "../components/workspace/InterviewSummaryCard";
@@ -21,6 +22,8 @@ export default function InterviewWorkspacePage() {
     const { interviewId } = useParams();
     const queryClient = useQueryClient();
     const generateQuestions = useGenerateQuestions();
+    const navigate = useNavigate();
+    const startInterview = useStartInterview();
 
     const {
         data: interview,
@@ -40,6 +43,20 @@ export default function InterviewWorkspacePage() {
                         interview.id,
                     ],
                 });
+            },
+        });
+    }
+
+    function handleStartInterview() {
+        if (!interview) {
+            return;
+        }
+
+        startInterview.mutate(interview.id, {
+            onSuccess: () => {
+                navigate(
+                    `/portal/interviews/${interview.id}/session`
+                );
             },
         });
     }
@@ -71,10 +88,13 @@ export default function InterviewWorkspacePage() {
                     interview={interview}
                 />
             </div>
+            
             <InterviewActionCard
                 interview={interview}
                 onGenerateQuestions={handleGenerateQuestions}
+                onStartInterview={handleStartInterview}
                 isGenerating={generateQuestions.isPending}
+                isStarting={startInterview.isPending}
             />
             
             <QuestionPreviewCard

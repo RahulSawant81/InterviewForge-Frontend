@@ -14,13 +14,17 @@ import { Interview } from "../../types/interview";
 interface Props {
     interview: Interview;
     onGenerateQuestions: () => void;
+    onStartInterview: () => void;
     isGenerating?: boolean;
+    isStarting?: boolean;
 }
 
 export default function InterviewActionCard({
     interview,
     onGenerateQuestions,
+    onStartInterview,
     isGenerating = false,
+    isStarting = false,
 }: Props) {
     return (
         <Card>
@@ -45,10 +49,16 @@ export default function InterviewActionCard({
                     <Button
                         variant="secondary"
                         fullWidth
-                        disabled
+                        disabled={isStarting}
+                        onClick={onStartInterview}
                     >
                         <PlayCircle size={18} />
-                        Start Interview
+
+                        {isStarting
+                            ? "Starting..."
+                            : interview.status.value === "in_progress"
+                                ? "Resume Interview"
+                                : "Start Interview"}
                     </Button>
                     <Button
                         variant="outline"
