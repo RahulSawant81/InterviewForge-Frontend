@@ -2,6 +2,7 @@
  * src/app/features/interviews/components/InterviewCard.tsx
  */
 
+import { useNavigate } from "react-router-dom";
 import {
     Calendar,
     Circle,
@@ -27,6 +28,7 @@ export default function InterviewCard({
         started: "bg-blue-100 text-blue-700",
         completed: "bg-green-100 text-green-700",
     };
+    const navigate = useNavigate()
 
     return (
 
@@ -84,8 +86,17 @@ export default function InterviewCard({
                 </div>
             </div>
             <div className="mt-6 flex justify-end">
-                <button className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm text-white transition hover:bg-violet-700">
-                    <Play size={16} />
+                <button
+                    onClick={() =>{
+                        if (interview.status.value === "completed") {
+                            navigate(`/portal/interviews/${interview.id}/report`);
+                        } else {
+                            navigate(`/portal/interviews/${interview.id}`);
+                        }
+                    }}
+                    className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm text-white transition hover:bg-violet-700"
+                >
+                    <Play size={16} />                    
                     {interview.status.value === "completed"
                         ? "View Report"
                         : "Continue"}

@@ -3,10 +3,11 @@ import clsx from "clsx";
 interface BadgeProps {
     children: React.ReactNode;
     variant?:
-        | "success"
+        |"success"
         | "warning"
         | "danger"
         | "info"
+        |"secondary"
         | "default";
 }
 

@@ -9,6 +9,7 @@ import LoadingSpinner from "@/app/shared/components/LoadingSpinner";
 
 import InterviewCard from "../components/InterviewCard";
 import { useInterviews } from "../hooks/useInterviews";
+import Button from "@/app/shared/components/Button";
 
 export default function InterviewListPage() {
 
@@ -34,7 +35,7 @@ export default function InterviewListPage() {
                     </p>
                 </div>
                 <Link
-                    to="/interviews/create"
+                    to="/portal/interviews/create"
                     className="flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-white transition hover:bg-violet-700"
                 >
                     <Plus size={18} />
@@ -50,13 +51,17 @@ export default function InterviewListPage() {
                     <p className="mt-3 text-gray-500">
                         Create your first AI interview to begin practicing.
                     </p>
-                    <Link
-                        to="/portal/interviews/create"
-                        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-white hover:bg-violet-700"
+                    <Button
+                        variant="primary"
                     >
-                        <Plus size={18} />
-                        Create Interview
-                    </Link>
+                        <Link
+                            to="/portal/interviews/create"
+                            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-white hover:bg-violet-700"
+                        >
+                            <Plus size={18} />
+                            Create Interview
+                        </Link>
+                    </Button>
                 </div>
 
             ) : (

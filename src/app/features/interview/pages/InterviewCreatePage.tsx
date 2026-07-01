@@ -3,6 +3,7 @@
  */
 
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, WandSparkles } from "lucide-react";
 
 import InterviewForm from "../components/InterviewForm";
@@ -20,17 +21,11 @@ export default function InterviewCreatePage() {
     ) {
 
         mutation.mutate(data, {
-
             onSuccess: (interview) => {
-
-                navigate(
-                    `/portal/interviews/${interview.id}`
-                );
-
+                toast.success("Interview created successfully.");
+                navigate(`/portal/interviews/${interview.id}`);
             },
-
         });
-
     }
 
     return (

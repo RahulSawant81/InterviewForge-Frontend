@@ -17,16 +17,28 @@ export const interviewService = {
         return response.data.data as Interview[];
     },
 
-    async createInterview(
-        data: CreateInterviewRequest
-    ): Promise<Interview> {
+    async getInterview(interviewId: number) {
+        const response = await api.get(
+            `/interviews/${interviewId}`
+        );
 
+        return response.data.data;
+    },
+
+    async createInterview(data: CreateInterviewRequest): Promise<Interview> {
         const response = await api.post(
             "/interviews",
             data
         );
 
         return response.data.data as Interview;
+    },
+    async generateQuestions(interviewId: number) {
+        const response = await api.post(
+            `/interviews/${interviewId}/generate-questions`
+        );
+
+        return response.data.data;
     },
 
 };

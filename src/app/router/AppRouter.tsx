@@ -4,12 +4,12 @@ Routes,
 Route,
 Navigate,
 } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
+import AppLayout from "../layouts/AppLayout";
 
 import HomePage from "@/app/features/public/pages/HomePage";
 import LoginPage from "@/app/features/auth/pages/LoginPage";
 import RegisterPage from "@/app/features/auth/pages/RegisterPage";
-
-import ProtectedRoute from "./ProtectedRoute";
 import AdminDashboardPage from "@/app/features/dashboard/admin/pages/DashboardPage";
 import CandidateDashboardPage from "@/app/features/dashboard/candidate/pages/DashboardPage";
 import ProfilePage from "@/app/features/profile/pages/ProfilePage";
@@ -18,7 +18,8 @@ import ResumePage from "@/app/features/resume/pages/ResumePage";
 import ResumeAnalysisPage from "@/app/features/resume-analysis/pages/ResumeAnalysisPage";
 import InterviewListPage  from "@/app/features/interview/pages/InterviewListPage";
 import InterviewCreatePage  from "@/app/features/interview/pages/InterviewCreatePage";
-import AppLayout from "../layouts/AppLayout";
+import InterviewWorkspacePage from "@/app/features/interview/pages/InterviewWorkspacePage";
+
 
 export default function AppRouter() {
     return ( 
@@ -37,8 +38,7 @@ export default function AppRouter() {
                     }   
                 />
 
-                <Route
-                    path="/portal/dashboard"
+                <Route path="/portal/dashboard"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -47,8 +47,7 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 />
-                <Route
-                    path="/portal/profile"
+                <Route path="/portal/profile"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -57,8 +56,7 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 />
-                <Route
-                    path="/portal/profile/edit"
+                <Route path="/portal/profile/edit"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -68,8 +66,7 @@ export default function AppRouter() {
                     }
                 />
 
-                <Route
-                    path="/portal/resumes"
+                <Route path="/portal/resumes"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -79,8 +76,7 @@ export default function AppRouter() {
                     }
                 />
 
-                <Route
-                    path="/portal/resumes/:resumeId/analysis"
+                <Route path="/portal/resumes/:resumeId/analysis"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -89,8 +85,7 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 />
-                <Route
-                    path="/portal/interviews"
+                <Route path="/portal/interviews"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -99,8 +94,7 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 />
-                <Route
-                    path="/portal/interviews/create"
+                <Route path="/portal/interviews/create"
                     element={
                         <ProtectedRoute>
                             <AppLayout>
@@ -110,8 +104,17 @@ export default function AppRouter() {
                     }
                 />
 
-                <Route
-                    path="*"
+                <Route path="/portal/interviews/:interviewId"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <InterviewWorkspacePage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route path="*"
                     element={
                         <Navigate
                             to="/"
@@ -119,6 +122,8 @@ export default function AppRouter() {
                         />
                     }
                 />
+
+                
 
                 
 

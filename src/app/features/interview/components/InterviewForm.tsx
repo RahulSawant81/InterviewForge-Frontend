@@ -111,7 +111,7 @@ export default function InterviewForm({
                 <div className="grid gap-4 md:grid-cols-3">
                     <SelectionCard
                         title="Technical"
-                        description="Coding, frameworks, debugging, APIs"
+                        description="Frameworks, APIs, databases and architecture."                        
                         icon={<Code2 size={24} />}
                         selected={interviewType === "technical"}
                         onClick={() => setValue("type", "technical")}
@@ -119,7 +119,7 @@ export default function InterviewForm({
 
                     <SelectionCard
                         title="HR"
-                        description="Communication, ownership, teamwork"
+                        description="Behavioral, communication, ownership, teamwork and leadership."
                         icon={<Users size={24} />}
                         selected={interviewType === "hr"}
                         onClick={() => setValue("type", "hr")}
@@ -155,15 +155,15 @@ export default function InterviewForm({
                         options={[
                             {
                                 label: "Easy",
-                                value: "easy",
+                                value: "beginner",
                             },
                             {
                                 label: "Medium",
-                                value: "medium",
+                                value: "intermediate",
                             },
                             {
                                 label: "Hard",
-                                value: "hard",
+                                value: "advanced",
                             },
                         ]}
                     />
