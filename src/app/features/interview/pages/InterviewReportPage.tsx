@@ -14,6 +14,8 @@ import AnalysisListCard from "@/app/features/resume-analysis/components/Analysis
 
 import { useInterview } from "../hooks/useInterview";
 import { useInterviewReport } from "../hooks/useInterviewReport";
+import { useInterviewAnswers } from "../hooks/useInterviewAnswers";
+import AnswerReviewList from "../components/report/AnswerReviewList";
 
 export default function InterviewReportPage() {
 
@@ -34,6 +36,9 @@ export default function InterviewReportPage() {
         isLoading: reportLoading,
         error,
     } = useInterviewReport(id, isCompleted);
+
+    // Fetched after the report so the per-answer AI scores are filled in.
+    const { data: answers = [] } = useInterviewAnswers(id, !!report);
 
     if (interviewLoading || (isCompleted && reportLoading)) {
         return <LoadingSpinner />;
@@ -95,6 +100,8 @@ export default function InterviewReportPage() {
                             type="recommendation"
                         />
                     </div>
+
+                    <AnswerReviewList answers={answers} />
                 </div>
             )}
         </div>
