@@ -3,6 +3,7 @@
  */
 
 import { PlayCircle, Sparkles, FileText,} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import Button from "@/app/shared/components/Button";
 import Card from "@/app/shared/components/Card";
@@ -26,6 +27,10 @@ export default function InterviewActionCard({
     isGenerating = false,
     isStarting = false,
 }: Props) {
+    const navigate = useNavigate();
+    const status = interview.status.value;
+    const isCompleted = status === "completed";
+
     return (
         <Card>
             <CardHeader
@@ -37,7 +42,7 @@ export default function InterviewActionCard({
                     <Button
                         variant="primary"
                         fullWidth
-                        disabled={isGenerating}
+                        disabled={isGenerating || isCompleted}
                         onClick={onGenerateQuestions}
                     >
                         <Sparkles size={18} />
@@ -49,21 +54,26 @@ export default function InterviewActionCard({
                     <Button
                         variant="secondary"
                         fullWidth
-                        disabled={isStarting}
+                        disabled={isStarting || isCompleted}
                         onClick={onStartInterview}
                     >
                         <PlayCircle size={18} />
 
                         {isStarting
                             ? "Starting..."
-                            : interview.status.value === "in_progress"
-                                ? "Resume Interview"
-                                : "Start Interview"}
+                            : isCompleted
+                                ? "Interview Completed"
+                                : status === "started"
+                                    ? "Resume Interview"
+                                    : "Start Interview"}
                     </Button>
                     <Button
                         variant="outline"
                         fullWidth
-                        disabled
+                        disabled={!isCompleted}
+                        onClick={() =>
+                            navigate(`/portal/interviews/${interview.id}/report`)
+                        }
                     >
                         <FileText size={18} />
                         View Report

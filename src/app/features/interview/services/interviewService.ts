@@ -4,6 +4,7 @@
 
 import { api } from "@/app/api/client";
 import { Interview, CreateInterviewRequest, } from "../types/interview";
+import { InterviewReport, SubmitInterviewResponse } from "../types/report";
 
 export const interviewService = {
 
@@ -57,5 +58,23 @@ export const interviewService = {
         );
 
         return response.data.data;
+    },
+
+    async submitInterview(interviewId: number): Promise<SubmitInterviewResponse> {
+
+        const response = await api.post(
+            `/interviews/${interviewId}/submit`
+        );
+
+        return response.data.data as SubmitInterviewResponse;
+    },
+
+    async getReport(interviewId: number): Promise<InterviewReport> {
+
+        const response = await api.get(
+            `/interviews/${interviewId}/report`
+        );
+
+        return response.data.data as InterviewReport;
     },
 };

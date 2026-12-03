@@ -11,6 +11,9 @@ import LoadingSpinner from "@/app/shared/components/LoadingSpinner";
 import { useInterview } from "../hooks/useInterview";
 import { useQuestions } from "../hooks/useQuestions";
 import { useSubmitAnswer } from "../hooks/useSubmitAnswer";
+import { useSubmitInterview } from "../hooks/useSubmitInterview";
+import ErrorMessage from "@/app/shared/components/ErrorMessage";
+import { getErrorMessage } from "@/app/shared/utils/errorHandler";
 
 import InterviewProgress from "../components/session/InterviewProgress";
 import QuestionCard from "../components/session/QuestionCard";
@@ -38,6 +41,11 @@ export default function InterviewSessionPage() {
 
     const [answers, setAnswers] = useState<Record<number, string>>({});
 
+    const [submitError, setSubmitError] = useState<string | null>(null);
+
+    // Hooks must run before any early return (Rules of Hooks).
+    const submitAnswer = useSubmitAnswer();
+    const submitInterview = useSubmitInterview();
 
     if (interviewLoading || questionsLoading) {
         return <LoadingSpinner />;
@@ -64,7 +72,6 @@ export default function InterviewSessionPage() {
     }
 
     const currentQuestion = questions[currentIndex];
-    const submitAnswer = useSubmitAnswer();
 
     function handleAnswerChange(value: string) {
         setAnswers((previous) => ({
@@ -98,11 +105,34 @@ export default function InterviewSessionPage() {
         );
     }
 
-    function handleSubmit() {
-        console.log("Interview Answers", answers);
-        alert(
-            "Interview submission will be implemented in the next step."
-        );
+    async function handleSubmit() {
+
+        if (!interview) {
+            return;
+        }
+
+        setSubmitError(null);
+
+        const answer = (answers[currentQuestion.id] ?? "").trim();
+
+        if (!answer) {
+            setSubmitError("Please answer this question before submitting.");
+            return;
+        }
+
+        try {
+            // The last question has no "Next" step, so save its answer here.
+            await submitAnswer.mutateAsync({
+                questionId: currentQuestion.id,
+                answer,
+            });
+
+            await submitInterview.mutateAsync(interview.id);
+
+            navigate(`/portal/interviews/${interview.id}/report`);
+        } catch (error) {
+            setSubmitError(getErrorMessage(error));
+        }
     }
 
     return (
@@ -151,13 +181,15 @@ export default function InterviewSessionPage() {
                     onChange={handleAnswerChange}
                 />
 
+                <ErrorMessage message={submitError ?? undefined} />
+
                 <SessionNavigation
                     current={currentIndex + 1}
                     total={questions.length}
                     onPrevious={handlePrevious}
                     onNext={handleNext}
                     onSubmit={handleSubmit}
-                    isLoading={submitAnswer.isPending}
+                    isLoading={submitAnswer.isPending || submitInterview.isPending}
                 />
 
             </div>

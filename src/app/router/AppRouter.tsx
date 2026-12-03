@@ -20,6 +20,8 @@ import InterviewListPage  from "@/app/features/interview/pages/InterviewListPage
 import InterviewCreatePage  from "@/app/features/interview/pages/InterviewCreatePage";
 import InterviewWorkspacePage from "@/app/features/interview/pages/InterviewWorkspacePage";
 import InterviewSessionPage from "@/app/features/interview/pages/InterviewSessionPage";
+import InterviewReportPage from "@/app/features/interview/pages/InterviewReportPage";
+import ReportsPage from "@/app/features/interview/pages/ReportsPage";
 
 
 export default function AppRouter() {
@@ -120,6 +122,26 @@ export default function AppRouter() {
                         <ProtectedRoute>
                             <AppLayout>
                                 <InterviewSessionPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/portal/interviews/:interviewId/report"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <InterviewReportPage />
+                            </AppLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/portal/reports"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout>
+                                <ReportsPage />
                             </AppLayout>
                         </ProtectedRoute>
                     }

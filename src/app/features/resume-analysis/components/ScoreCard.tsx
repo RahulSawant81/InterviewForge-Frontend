@@ -6,18 +6,22 @@ import { Award } from "lucide-react";
 
 interface Props {
     score: number;
+    title?: string;
+    labels?: [excellent: string, good: string, poor: string];
 }
 
 export default function ScoreCard({
     score,
+    title = "Resume ATS Score",
+    labels = ["Excellent Match", "Good Match", "Needs Improvement"],
 }: Props) {
 
     const label =
         score >= 80
-            ? "Excellent Match"
+            ? labels[0]
             : score >= 60
-            ? "Good Match"
-            : "Needs Improvement";
+            ? labels[1]
+            : labels[2];
 
     const scoreColor =
         score >= 80
@@ -46,7 +50,7 @@ export default function ScoreCard({
                     />
 
                     <span className="text-sm font-medium uppercase tracking-wide text-gray-500">
-                        Resume ATS Score
+                        {title}
                     </span>
 
                 </div>
