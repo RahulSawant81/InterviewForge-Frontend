@@ -32,6 +32,15 @@ export const resumeService = {
         return response.data.data;
     },
 
+    async analyzeResume(id: number) {
+        const response =
+            await api.post(
+                `/resumes/${id}/analysis`
+            );
+
+        return response.data;
+    },
+
     async deleteResume(id: number) {
         const response =
             await api.delete(
